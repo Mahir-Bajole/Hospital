@@ -104,7 +104,10 @@
 
             <div class="panel-right">
               <div class="card">
-                <h3>Patient List</h3>
+                <div class="panel-header">
+                  <h3>Patient List</h3>
+                  <input id="patientsSearch" type="search" placeholder="Search patients..." />
+                </div>
                 <div class="table-wrap">
                   <table id="patientsTable">
                     <thead>
@@ -164,7 +167,10 @@
 
             <div class="panel-right">
               <div class="card">
-                <h3>Doctor List</h3>
+                <div class="panel-header">
+                  <h3>Doctor List</h3>
+                  <input id="doctorsSearch" type="search" placeholder="Search doctors..." />
+                </div>
                 <div class="table-wrap">
                   <table id="doctorsTable">
                     <thead>
@@ -189,7 +195,74 @@
 
         <section id="appointments" class="section">
           <h1>Appointments</h1>
-          <p>Appointment management UI will be added in Step 5.</p>
+          <div class="panel">
+            <div class="panel-left">
+              <form id="addAppointmentForm" class="card form-card">
+                <h3>Schedule Appointment</h3>
+                <div class="form-row">
+                  <label for="aPatient">Patient</label>
+                  <select id="aPatient"><option value="">-- Select Patient --</option></select>
+                </div>
+                <div class="form-row">
+                  <label for="aDoctor">Doctor</label>
+                  <select id="aDoctor"><option value="">-- Select Doctor --</option></select>
+                </div>
+                <div class="form-row">
+                  <label for="aDate">Date</label>
+                  <input id="aDate" type="date" />
+                </div>
+                <div class="form-row">
+                  <label for="aTime">Time</label>
+                  <input id="aTime" type="time" />
+                </div>
+                <div class="form-row">
+                  <label for="aReason">Reason</label>
+                  <input id="aReason" type="text" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary">Schedule</button>
+                  <button type="reset" class="btn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-right">
+              <div class="card">
+                <div class="panel-header">
+                  <h3>Appointment List</h3>
+                  <div class="filters">
+                    <select id="filterAppointmentStatus">
+                      <option value="all">All</option>
+                      <option value="Scheduled">Scheduled</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <input id="filterAppointmentDate" type="date" />
+                    <input id="appointmentsSearch" type="search" placeholder="Search appointments..." />
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table id="appointmentsTable">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- rows injected by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         </section>
       </main>
     </div>

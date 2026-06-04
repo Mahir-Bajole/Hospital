@@ -98,4 +98,59 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     // edit functionality will be added in later steps
   });
+
+  // Doctor management (Step 4)
+  let doctors = [];
+
+  function generateDocId(){
+    return 'D' + Date.now().toString().slice(-6);
+  }
+
+  const addDoctorForm = document.getElementById('addDoctorForm');
+  const doctorsTableBody = document.querySelector('#doctorsTable tbody');
+
+  function renderDoctors(){
+    doctorsTableBody.innerHTML = '';
+    doctors.forEach(d=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${d.id}</td>
+        <td>${d.name}</td>
+        <td>${d.specialty||''}</td>
+        <td>${d.contact||''}</td>
+        <td>${d.availability||''}</td>
+        <td class="actions">
+          <button class="edit" data-id="${d.id}">Edit</button>
+          <button class="del" data-id="${d.id}">Delete</button>
+        </td>
+      `;
+      doctorsTableBody.appendChild(tr);
+    });
+    dashboardData.totalDoctors = doctors.length;
+    renderDashboardCards(dashboardData);
+  }
+
+  addDoctorForm?.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name = document.getElementById('dName').value.trim();
+    if(!name){ alert('Name is required'); return; }
+    const specialty = document.getElementById('dSpecialty').value.trim();
+    const contact = document.getElementById('dContact').value.trim();
+    const availability = document.getElementById('dAvailability').value;
+
+    const doctor = { id: generateDocId(), name, specialty, contact, availability };
+    doctors.push(doctor);
+    renderDoctors();
+    addDoctorForm.reset();
+  });
+
+  doctorsTableBody?.addEventListener('click',(e)=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    if(btn.classList.contains('del')){
+      doctors = doctors.filter(d=>d.id !== id);
+      renderDoctors();
+    }
+  });
 });

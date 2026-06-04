@@ -130,7 +130,61 @@
 
         <section id="doctors" class="section">
           <h1>Doctors</h1>
-          <p>Doctor management UI will be added in Step 4.</p>
+          <div class="panel">
+            <div class="panel-left">
+              <form id="addDoctorForm" class="card form-card">
+                <h3>Add Doctor</h3>
+                <div class="form-row">
+                  <label for="dName">Name</label>
+                  <input id="dName" type="text" required />
+                </div>
+                <div class="form-row">
+                  <label for="dSpecialty">Specialty</label>
+                  <input id="dSpecialty" type="text" />
+                </div>
+                <div class="form-row">
+                  <label for="dContact">Contact</label>
+                  <input id="dContact" type="text" />
+                </div>
+                <div class="form-row">
+                  <label for="dAvailability">Availability</label>
+                  <select id="dAvailability">
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                    <option value="Full Day">Full Day</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary">Add Doctor</button>
+                  <button type="reset" class="btn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-right">
+              <div class="card">
+                <h3>Doctor List</h3>
+                <div class="table-wrap">
+                  <table id="doctorsTable">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Specialty</th>
+                        <th>Contact</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- rows injected by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="appointments" class="section">

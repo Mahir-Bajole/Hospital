@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">Hospital<span>Admin</span></div>
+      <nav>
+        <ul>
+          <li class="active"><a href="#" data-section="dashboard">Dashboard</a></li>
+          <li><a href="#" data-section="patients">Patients</a></li>
+          <li><a href="#" data-section="doctors">Doctors</a></li>
+          <li><a href="#" data-section="appointments">Appointments</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="toggleBtn" class="toggle">☰</button>
+        <div class="search"><input type="search" placeholder="Search..."></div>
+        <div class="profile">Admin</div>
+      </header>
+
+      <main class="content">
+        <section id="dashboard" class="section active">
+          <h1>Dashboard</h1>
+          <div class="cards" id="cards">
+            <!-- Dashboard cards will be added in Step 2 -->
+          </div>
+        </section>
+
+        <section id="patients" class="section">
+          <h1>Patients</h1>
+          <p>Patient management UI will be added in Step 3.</p>
+        </section>
+
+        <section id="doctors" class="section">
+          <h1>Doctors</h1>
+          <p>Doctor management UI will be added in Step 4.</p>
+        </section>
+
+        <section id="appointments" class="section">
+          <h1>Appointments</h1>
+          <p>Appointment management UI will be added in Step 5.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

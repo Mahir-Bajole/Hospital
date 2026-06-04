@@ -31,13 +31,101 @@
         <section id="dashboard" class="section active">
           <h1>Dashboard</h1>
           <div class="cards" id="cards">
-            <!-- Dashboard cards will be added in Step 2 -->
+            <div class="card patients">
+              <div class="card-top">
+                <div class="icon">👥</div>
+                <h3>Total Patients</h3>
+              </div>
+              <p class="value" id="totalPatients">0</p>
+            </div>
+
+            <div class="card doctors">
+              <div class="card-top">
+                <div class="icon">🩺</div>
+                <h3>Total Doctors</h3>
+              </div>
+              <p class="value" id="totalDoctors">0</p>
+            </div>
+
+            <div class="card appointments">
+              <div class="card-top">
+                <div class="icon">📅</div>
+                <h3>Appointments Today</h3>
+              </div>
+              <p class="value" id="appointmentsToday">0</p>
+            </div>
+
+            <div class="card beds">
+              <div class="card-top">
+                <div class="icon">🛏️</div>
+                <h3>Available Beds</h3>
+              </div>
+              <p class="value" id="availableBeds">0</p>
+            </div>
           </div>
         </section>
 
         <section id="patients" class="section">
           <h1>Patients</h1>
-          <p>Patient management UI will be added in Step 3.</p>
+          <div class="panel">
+            <div class="panel-left">
+              <form id="addPatientForm" class="card form-card">
+                <h3>Add Patient</h3>
+                <div class="form-row">
+                  <label for="pName">Name</label>
+                  <input id="pName" type="text" required />
+                </div>
+                <div class="form-row">
+                  <label for="pAge">Age</label>
+                  <input id="pAge" type="number" min="0" />
+                </div>
+                <div class="form-row">
+                  <label for="pGender">Gender</label>
+                  <select id="pGender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="pContact">Contact</label>
+                  <input id="pContact" type="text" />
+                </div>
+                <div class="form-row">
+                  <label for="pCondition">Condition</label>
+                  <input id="pCondition" type="text" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary">Add Patient</button>
+                  <button type="reset" class="btn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-right">
+              <div class="card">
+                <h3>Patient List</h3>
+                <div class="table-wrap">
+                  <table id="patientsTable">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                        <th>Condition</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- rows injected by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="doctors" class="section">
